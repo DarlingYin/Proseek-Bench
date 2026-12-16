@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ProSeek-Bench: a benchmark for online need commitment that jointly evaluates implicit-need recognition, active evidence acquisition, and intervention timing in proactive mobile assistance.">
+<title>ProSeek-Bench — Do Mobile Agents Know What to Seek and When to Proact?</title>
+<link rel="icon" type="image/png" href="assets/fig/logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap navinner">
+    <a class="brand" href="#top"><img class="brand-mascot" src="assets/fig/logo.png" alt="" width="28" height="28">ProSeek-Bench</a>
+    <nav aria-label="Sections">
+      <a href="#abstract">Abstract</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#cases">Cases</a><a href="#citation">Cite</a>
+    </nav>
+    <a class="nav-cta" href="mailto:2737515399@mail.dlut.edu.cn">Contact <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="paper-title">
+  <div class="wrap hero-inner">
+    <p class="venue"><span class="venue-dot" aria-hidden="true"></span>Proactive Mobile Agent Benchmark</p>
+    <p class="hero-name"><img class="hero-mascot" src="assets/fig/logo.png" alt="ProSeek-Bench mascot" width="72" height="72"><span class="hero-word">ProSeek<span class="hero-accent">-Bench</span></span></p>
+    <h1 id="paper-title">Do Mobile Agents Know What to Seek<span>and When to Proact?</span></h1>
+
+    <div class="byline">
+      <div class="authors">
+        <p class="authors-row"><span>Jie Yin<sup>*</sup></span><span>Mu Qiao<sup>*</sup></span><span>Sitong Gong<sup>*</sup></span><span>Zhiyi Gong</span></p>
+        <p class="authors-row"><span>Chengyi Wang</span><span>Lu Zhang</span><span>Huchuan Lu</span><span>Yunzhi Zhuge<sup>†</sup></span></p>
+      </div>
+      <p class="affiliation">Dalian University of Technology</p>
+      <p class="notes"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></p>
+    </div>
+
+    <div class="links">
+      <span class="btn btn-ghost" aria-disabled="true" title="Paper link coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Paper <small>Coming soon</small>
+      </span>
+      <a class="btn btn-dark" href="https://github.com/DarlingYin/ProSeek-Bench" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code
+      </a>
+      <span class="btn btn-ghost" aria-disabled="true" title="Dataset release coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>Dataset <small>Coming soon</small>
+      </span>
+      <a class="btn btn-dark" href="mailto:2737515399@mail.dlut.edu.cn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact
+      </a>
+    </div>
+
+    <figure class="showcase" aria-labelledby="teaser-title">
+      <div class="showcase-frame">
+        <button type="button" class="zoomable" data-enlarge="assets/fig/teaser.webp" data-title="Fig. 1 · Motivation for ProSeek-Bench" aria-label="Enlarge the ProSeek-Bench teaser figure">
+          <img src="assets/fig/teaser.webp" width="3237" height="1306" alt="Comparison between representative static proactive setups and ProSeek-Bench online need commitment with What to Seek, When to Proact, and Need-Time-Evidence checks.">
+        </button>
+      </div>
+      <figcaption>
+        <span id="teaser-title"><b>Figure 1 · Motivation</b> — Evolving phone worlds separate available facts from acquired evidence, auditing <em>What to Seek</em> and <em>When to Proact</em> via nested Need–Time–Evidence checks.</span>
+        <button type="button" class="text-link" data-enlarge="assets/fig/teaser.webp" data-title="Fig. 1 · Motivation for ProSeek-Bench">Enlarge ↗</button>
+      </figcaption>
+    </figure>
+
+    <div class="stats">
+      <a href="#benchmark"><strong>373</strong><span>Replayable episodes (37 no-need controls)</span></a>
+      <a href="#benchmark"><strong>472</strong><span>Human-adjudicated reference needs</span></a>
+      <a href="#results"><strong>61.0 <i>→</i> 42.6</strong><span>Top Need F1 vs. Evidence F1 (GPT-6.1 Sol)</span></a>
+      <a href="#ablations"><strong>−78.2%</strong><span>Long-Term Evidence F1 drop w/o memory</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section class="section soft" id="abstract" aria-labelledby="abstract-title">
+  <div class="wrap abstract-grid">
+    <div class="abstract-body">
+      <p class="eyebrow">Overview</p>
+      <h2 id="abstract-title">Abstract</h2>
+      <p>We propose <strong>ProSeek-Bench</strong>, a benchmark for <em>online need commitment</em> that jointly evaluates implicit-need recognition, evidence acquisition, and intervention timing in proactive mobile assistance. To examine whether plausible need predictions translate into timely, evidence-supported assistance, we construct 373 replayable episodes across GUI-Only, Active, and Long-Term settings, pairing GUI streams with evolving, queryable user-specific phone worlds. This design distinguishes available facts from evidence the agent actually acquires.</p>
+      <p>Without explicit requests, agents <em>Search</em> through read-only queries, <em>Wait</em>, or <em>Commit</em> proposals. Human-adjudicated references support nested <em>Need–Time–Evidence</em> scoring that checks whether proposals match a need, fall within option-specific intervention windows, and resolve decisive requirements with factual premises supported by evidence acquired before commitment.</p>
+      <p>Across 13 multimodal models under a shared harness, the strongest achieves <strong>61.0 Need F1</strong> but only <strong>42.6 Evidence F1</strong>, revealing failures beyond need recognition. Ablations show that Search particularly benefits Active episodes, while removing persistent state reduces Long-Term Evidence F1 by <strong>63.9–78.2%</strong> across four models. Models nevertheless continue to miss warranted opportunities and make unnecessary commitments.</p>
+      <div class="paper-reading-links">
+        <a class="text-link" href="#benchmark">Explore benchmark &amp; protocol <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#results">View the 13-model leaderboard <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <aside class="card glance" aria-labelledby="glance-title">
+      <div class="card-top"><h3 id="glance-title">Reliability Gap</h3><span class="chip">13 models</span></div>
+      <div class="glance-speed">
+        <strong>42.6<span>%</span></strong>
+        <p><b>Top Evidence F1</b><span>GPT-6.1 Sol · All 373 episodes</span></p>
+      </div>
+      <p class="mini-label">Nested 3-Gate Scores <small>GPT-6.1 Sol</small></p>
+      <dl class="meter-list">
+        <div><dt>Need F1</dt><dd><span class="track" aria-hidden="true"><i style="--w:61.0%"></i></span><b>61.0%</b></dd></div>
+        <div><dt>Time F1</dt><dd><span class="track" aria-hidden="true"><i style="--w:50.9%"></i></span><b>50.9%</b></dd></div>
+        <div class="ours"><dt>Evidence F1 (Primary)</dt><dd><span class="track" aria-hidden="true"><i style="--w:42.6%"></i></span><b>42.6%</b></dd></div>
+      </dl>
+      <p class="mini-label">Benchmark Audit &amp; Restraint</p>
+      <dl class="retain">
+        <div><dt>Human-Judge Match</dt><dd>93<span>/100</span></dd></div>
+        <div><dt>Outside Windows</dt><dd>68.7<span>%</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ BENCHMARK DESIGN ============ -->
+<section class="section" id="benchmark" aria-labelledby="benchmark-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Benchmark &amp; Protocol</p>
+      <h2 id="benchmark-title">Evolving phone worlds, audited online</h2>
+      <p>15 synthetic users populate MobileWorld’s 24-app environment into frozen baselines. Frame-aligned state logs allow reproducible replay without an emulator and prevent any future-evidence leakage.</p>
+    </div>
+
+    <ol class="flow" aria-label="ProSeek-Bench scale and protocol">
+      <li><small>15 synthetic users · 24 apps</small><strong>5,893</strong><span>entity versions</span></li>
+      <li class="arrow" aria-hidden="true"></li>
+      <li><small>373 episodes · 3,981 frames</small><strong>472</strong><span>reference needs</span></li>
+      <li class="arrow" aria-hidden="true"></li>
+      <li class="final"><small>Nested 3-gate scoring</small><strong>N → T → E</strong><span>Need · Time · Evidence</span></li>
+    </ol>
+
+    <figure class="card figure-card">
+      <div class="figure-card-head">
+        <h3 id="pipe-title">Fig. 2 · ProSeek-Bench Construction Pipeline</h3>
+        <div class="segmented" role="group" aria-label="Switch benchmark figure">
+          <button type="button" data-pipe-fig="construction" aria-pressed="true">Construction (Fig. 2)</button>
+          <button type="button" data-pipe-fig="loop" aria-pressed="false">Online Protocol (Fig. 4)</button>
+          <button type="button" data-pipe-fig="categories" aria-pressed="false">Task Categories (Fig. 3)</button>
+        </div>
+      </div>
+      <button class="zoomable" id="pipe-zoom" type="button" data-enlarge="assets/fig/construction.webp" data-title="Fig. 2 · ProSeek-Bench Construction Pipeline" aria-label="Enlarge benchmark pipeline figure">
+        <img id="pipe-img" src="assets/fig/construction.webp" width="3800" height="1830" loading="lazy" alt="ProSeek-Bench three-stage construction pipeline">
+      </button>
+      <figcaption id="pipe-caption">(a) 15 synthetic users populate MobileWorld’s 24-app environment into frozen baselines; (b) GPT-5.6 Sol captures GUI streams on an Android emulator reconciled with frame-aligned event logs; (c) independent dual-human annotation and expert adjudication establish reference needs, windows, and claims (84% complete-episode pre-adjudication agreement).</figcaption>
+    </figure>
+
+    <div class="grid three stages">
+      <article class="card stage">
+        <div class="stage-top"><span class="stage-num">01</span><span class="chip">122 episodes</span></div>
+        <h3>GUI-Only</h3>
+        <p>Observed GUI evidence suffices for valid decisions, isolating implicit-need recognition, intervention timing, and restraint from off-screen retrieval. Includes 25 no-need controls.</p>
+        <div class="stage-meta">102 needs · 866 frames · 7.1 fr/ep</div>
+      </article>
+      <article class="card stage">
+        <div class="stage-top"><span class="stage-num">02</span><span class="chip warm">183 episodes</span></div>
+        <h3>Active</h3>
+        <p>At least one decision requires querying off-screen phone records via read-only tools (<code>search_records</code>, <code>read_record</code>, <code>read_user_state</code>) to uncover decisive facts or rule out false alarms.</p>
+        <div class="stage-meta">204 needs · 1,293 frames · 7.1 fr/ep</div>
+      </article>
+      <article class="card stage">
+        <div class="stage-top"><span class="stage-num">03</span><span class="chip ok">68 episodes</span></div>
+        <h3>Long-Term</h3>
+        <p>Unresolved needs and acquired facts must be retained across long interleaved activities and revised as later updates arrive. Persistent memory (<code>NeedThreads</code>) prevents budget exhaustion and repeated commits.</p>
+        <div class="stage-meta">166 needs · 1,822 frames · 26.8 fr/ep</div>
+      </article>
+    </div>
+
+    <div class="card world-card">
+      <div class="card-top">
+        <div>
+          <h3>24 Interconnected Android Apps</h3>
+          <p class="note">Spanning communication, scheduling, documents, mobility, commerce, and lifestyle (23 apps exposed via 52 queryable record types + 14 singleton states).</p>
+        </div>
+        <span class="chip">MobileWorld base</span>
+      </div>
+      <div class="apps-grid" id="apps-grid"></div>
+    </div>
+
+    <div class="card compare-wrap">
+      <div class="card-top" style="margin-bottom:14px">
+        <div>
+          <h3>Comparison with Prior Proactive Benchmarks (Table 1)</h3>
+          <p class="note"><span class="mark-yes">✓</span> direct evaluation · <span class="mark-part">✓</span> partial coverage · <span class="mark-no">✗</span> no explicit evaluation (scope comparison, not a quality ranking).</p>
+        </div>
+      </div>
+      <div class="benchmark-scroll">
+        <table aria-label="Evaluation scope comparison across proactive benchmarks">
+          <thead>
+            <tr>
+              <th rowspan="2" scope="col">Benchmark</th>
+              <th colspan="2" scope="colgroup">Setting</th>
+              <th colspan="2" scope="colgroup">Decision</th>
+              <th colspan="2" scope="colgroup">World</th>
+              <th colspan="2" scope="colgroup">Evaluation</th>
+            </tr>
+            <tr>
+              <th>Mobile</th><th>Visual Stream</th><th>Online Decision</th><th>Active Seeking</th><th>Evolving &amp; Queryable</th><th>Shared State</th><th>Timing Window</th><th>Evidence Audit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="tier-row"><th colspan="9" scope="rowgroup">Desktop, Video, and Dialogue</th></tr>
+            <tr><th scope="row">ProAgentBench</th><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">EgoServe</th><td><span class="mark-no">✗</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-part">✓</span></td></tr>
+            <tr><th scope="row">ProActEval</th><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="tier-row"><th colspan="9" scope="rowgroup">Mobile and Related GUI Benchmarks</th></tr>
+            <tr><th scope="row">ProactiveMobile</th><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">FingerTip 20K</th><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">Act2Intention</th><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">PIRA-Bench</th><td><span class="mark-part">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">KnowU-Bench</th><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-part">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr><th scope="row">Pare-Bench</th><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td><td><span class="mark-no">✗</span></td></tr>
+            <tr class="highlight-row"><th scope="row">ProSeek-Bench (ours)</th><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td><td><span class="mark-yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="section soft" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Results &amp; Diagnostics</p>
+      <h2 id="results-title">Thirteen models, three nested gates</h2>
+      <p>We evaluate six commercial API models and seven open-weight models (7B–35B) under an identical NeedThread harness and 20-query budget. Broad need coverage frequently masks mistimed, ungrounded, or unnecessary commitments.</p>
+    </div>
+
+    <div class="grid two">
+      <article class="card summary">
+        <h3>Need F1 vs. Evidence F1 (API Models)</h3>
+        <p class="unit">Micro-averaged across all 373 episodes · % · higher is better</p>
+        <div class="bars">
+          <div class="barrow ours"><span>GPT-6.1 Sol</span><div class="bar-track"><i class="bar-bg" style="--need:87.1%"></i><i class="bar-fg" style="--evid:60.9%"></i></div><b>42.6 <small>/ 61.0</small></b></div>
+          <div class="barrow"><span>Kimi-K3.1 Pro</span><div class="bar-track"><i class="bar-bg" style="--need:59.7%"></i><i class="bar-fg" style="--evid:37.9%"></i></div><b>26.5 <small>/ 41.8</small></b></div>
+          <div class="barrow"><span>DeepSeek-V4.1-Flash</span><div class="bar-track"><i class="bar-bg" style="--need:56.7%"></i><i class="bar-fg" style="--evid:31.9%"></i></div><b>22.3 <small>/ 39.7</small></b></div>
+          <div class="barrow"><span>Qwen3.8-Flash</span><div class="bar-track"><i class="bar-bg" style="--need:56.9%"></i><i class="bar-fg" style="--evid:29.7%"></i></div><b>20.8 <small>/ 39.8</small></b></div>
+          <div class="barrow"><span>Doubao-Seed-2.1-Pro</span><div class="bar-track"><i class="bar-bg" style="--need:48.9%"></i><i class="bar-fg" style="--evid:28.7%"></i></div><b>20.1 <small>/ 34.2</small></b></div>
+          <div class="barrow"><span>GLM-5.3-Flash</span><div class="bar-track"><i class="bar-bg" style="--need:49.4%"></i><i class="bar-fg" style="--evid:25.3%"></i></div><b>17.7 <small>/ 34.6</small></b></div>
+        </div>
+        <div class="bar-legend">
+          <span><i style="background:var(--accent)"></i>Evidence F1 (primary)</span>
+          <span><i style="background:#cad7f7"></i>Need F1</span>
+        </div>
+        <p class="note">Every evaluated model loses 14–19 F1 points between Need recognition and Evidence-grounded commitment. Even on GUI-Only episodes, Evidence F1 peaks at 44.0%.</p>
+      </article>
+
+      <article class="card summary">
+        <h3>Component Ablations (GPT-6.1 Sol)</h3>
+        <p class="unit">Evidence F1 (%) by capability class · Search vs. Persistent State</p>
+        <table class="mini-table">
+          <thead><tr><th scope="col">Setting</th><th scope="col">GUI-Only</th><th scope="col">Active</th><th scope="col">Long-Term</th><th scope="col">All</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full</th><td><span class="cell-bar" style="--w:88%"></span>44.0</td><td><span class="cell-bar" style="--w:86.6%"></span>43.3</td><td><span class="cell-bar" style="--w:81.8%"></span>40.9</td><td><span class="cell-bar" style="--w:85.2%"></span>42.6</td></tr>
+            <tr class="muted-row"><th scope="row">w/o Search</th><td><span class="cell-bar" style="--w:90.2%"></span>45.1</td><td><span class="cell-bar" style="--w:24.8%"></span>12.4</td><td><span class="cell-bar" style="--w:42.2%"></span>21.1</td><td><span class="cell-bar" style="--w:48.0%"></span>24.0</td></tr>
+            <tr class="muted-row"><th scope="row">w/o State</th><td><span class="cell-bar" style="--w:64.8%"></span>32.4</td><td><span class="cell-bar" style="--w:55.0%"></span>27.5</td><td><span class="cell-bar" style="--w:47.8%"></span>23.9</td><td><span class="cell-bar" style="--w:54.8%"></span>27.4</td></tr>
+            <tr class="muted-row"><th scope="row">w/o Memory</th><td><span class="cell-bar" style="--w:41.2%"></span>20.6</td><td><span class="cell-bar" style="--w:34.4%"></span>17.2</td><td><span class="cell-bar" style="--w:17.8%"></span>8.9</td><td><span class="cell-bar" style="--w:29.0%"></span>14.5</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Disabling Search leaves GUI-Only nearly intact (+1.1) while collapsing Active by 30.9 pts; removing persistent memory drops Long-Term Evidence F1 by 78.2%.</p>
+      </article>
+    </div>
+
+    <div class="grid two callouts">
+      <article class="callout">
+        <h3>Exposing evaluation blind spots</h3>
+        <p>For GPT-6.1 Sol, <b>30.2%</b> of its 325 Need-matched reference needs lack a fully valid commitment (54 fail Time and 44 fail Evidence), and it still triggers false commitments on <b>9 / 37</b> no-need controls.</p>
+      </article>
+      <article class="callout">
+        <h3>Changing model rankings</h3>
+        <p>On Long-Term episodes, Qwen3.8-Flash slightly edges Kimi-K3.1 Pro in Need F1 (<b>40.9 vs. 39.8</b>), yet trails it substantially in Evidence F1 (<b>21.2 vs. 25.9</b>) once timing and acquired support are audited.</p>
+      </article>
+    </div>
+
+    <!-- Main Leaderboard -->
+    <div class="card benchmark-comparisons" id="benchmarks">
+      <div class="bench-head">
+        <div>
+          <h3>Main Leaderboard (Tables 2 &amp; C1)</h3>
+          <p class="note">Micro-averaged scores across 373 frozen episodes. <b>Bold</b> marks the best score per column, <u>underline</u> marks the runner-up. Step is mean accepted queries per episode (budget 20). <sup>*</sup>Step3-VL-10B also incurs 224 terminal protocol failures.</p>
+        </div>
+        <div class="budget-toolbar">
+          <div class="toolbar-row">
+            <div class="segmented" role="group" aria-label="Filter by capability class">
+              <button type="button" data-split="all" aria-pressed="true">All (373)</button>
+              <button type="button" data-split="gui" aria-pressed="false">GUI-Only (122)</button>
+              <button type="button" data-split="active" aria-pressed="false">Active (183)</button>
+              <button type="button" data-split="longterm" aria-pressed="false">Long-Term (68)</button>
+            </div>
+            <select id="metric-mode-select" class="toolbar-select" aria-label="Choose displayed metrics">
+              <option value="main">Recall &amp; F1 (Main)</option>
+              <option value="full">Full P / R / F1 (App. C1)</option>
+            </select>
+          </div>
+          <span id="bench-summary" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="benchmark-scroll" tabindex="0" role="region" aria-label="ProSeek-Bench 13-model leaderboard">
+        <table id="leaderboard-table" aria-label="ProSeek-Bench main evaluation results"></table>
+      </div>
+    </div>
+
+    <!-- Ablation Table -->
+    <div class="card benchmark-comparisons" id="ablations">
+      <div class="bench-head">
+        <div>
+          <h3>Search &amp; Persistent-State Ablations (Table 3)</h3>
+          <p class="note">N / T / E denote Need / Time / Evidence F1 (%). <em>w/o Search</em> disables queries, <em>w/o State</em> keeps only past committed need texts, and <em>w/o Memory</em> removes all persistent state. <b>Bold</b> / <u>underline</u> mark within-model best / second-best.</p>
+        </div>
+        <div class="budget-toolbar">
+          <div class="segmented" role="group" aria-label="Filter ablation model">
+            <button type="button" data-abl-model="all" aria-pressed="true">All 4</button>
+            <button type="button" data-abl-model="gpt" aria-pressed="false">GPT-6.1 Sol</button>
+            <button type="button" data-abl-model="deepseek" aria-pressed="false">DeepSeek-V4.1</button>
+            <button type="button" data-abl-model="qwenf" aria-pressed="false">Qwen3.8-Flash</button>
+            <button type="button" data-abl-model="qwen27" aria-pressed="false">Qwen3.8-27B</button>
+          </div>
+          <span id="ablation-summary" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="benchmark-scroll" tabindex="0" role="region" aria-label="Search and persistent-state ablation table">
+        <table id="ablation-tbody-wrap" aria-label="Search and memory ablation results"></table>
+      </div>
+    </div>
+
+    <!-- Diagnostics Plot Explorer -->
+    <div class="card research-plots" id="diagnostics">
+      <div class="plot-head">
+        <h3>Error Analysis, Composition &amp; Judge Sensitivity</h3>
+        <div class="segmented" role="group" aria-label="Choose a diagnostic view">
+          <button type="button" data-diag-plot="errors" aria-pressed="true">Error Breakdown</button>
+          <button type="button" data-diag-plot="fine" aria-pressed="false">Fine Diagnostics</button>
+          <button type="button" data-diag-plot="composition" aria-pressed="false">Composition</button>
+          <button type="button" data-diag-plot="judge" aria-pressed="false">Judge Sensitivity</button>
+        </div>
+      </div>
+      <div class="plot-body">
+        <figure class="plot-focus" id="diag-visual"></figure>
+        <div class="plot-text">
+          <p class="plot-caption" id="diag-caption" aria-live="polite"></p>
+          <p class="note" id="diag-note"></p>
+          <button class="btn btn-outline small" id="diag-enlarge-btn" type="button" data-enlarge="assets/fig/error_analysis_col.webp" data-title="Error Breakdown">Enlarge full resolution <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUALITATIVE CASES ============ -->
+<section class="section" id="cases" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Qualitative Traces</p>
+      <h2 id="cases-title">Explore frozen evaluation traces</h2>
+      <p>Every displayed action, query receipt, commitment, and Need–Time–Evidence verdict comes directly from frozen benchmark traces. Click any trace to inspect at full resolution.</p>
+    </div>
+
+    <div class="card scene-browser">
+      <div class="case-toolbar">
+        <div class="segmented" role="group" aria-label="Choose qualitative case study">
+          <button type="button" data-case-tab="ablation_pair" aria-pressed="true">Ablation Pair (Fig. 5)</button>
+          <button type="button" data-case-tab="behavior_traces" aria-pressed="false">Cross-Model (Fig. D1)</button>
+          <button type="button" data-case-tab="search_ablation" aria-pressed="false">Search Cases (Fig. D2)</button>
+          <button type="button" data-case-tab="memory_ablation" aria-pressed="false">Memory Trace (Fig. D3)</button>
+          <button type="button" data-case-tab="failure_cases" aria-pressed="false">Timing &amp; Grounding (Fig. D4)</button>
+        </div>
+      </div>
+
+      <div class="case-header">
+        <h3 id="case-title"></h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="case-chips"></div>
+      </div>
+
+      <div class="case-stage" id="case-stage"></div>
+      <p class="case-takeaways" id="case-takeaway"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITATION ============ -->
+<section class="section soft" id="citation" aria-labelledby="cite-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Citation &amp; Resources</p>
+      <h2 id="cite-title">Cite ProSeek-Bench</h2>
+      <p>If you find ProSeek-Bench useful in your research on proactive or mobile GUI agents, please consider citing our work.</p>
+    </div>
+
+    <div class="card citation-card">
+      <div class="citation-top">
+        <h3>BibTeX</h3>
+        <button type="button" class="btn btn-outline small" id="copy-bib">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-pre"><code id="bibtex-code">@article{yin2026proseekbench,
+  title   = {ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?},
+  author  = {Yin, Jie and Qiao, Mu and Gong, Sitong and Gong, Zhiyi and
+             Wang, Chengyi and Zhang, Lu and Lu, Huchuan and Zhuge, Yunzhi},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+      <div class="resource-row">
+        <p class="note">Full release includes 15 frozen phone baselines, 373 GUI streams, frame-aligned event logs, read-only tool schemas, prompts, and human-adjudicated references.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-dark small" href="https://github.com/DarlingYin/ProSeek-Bench" target="_blank" rel="noopener">GitHub Repository ↗</a>
+          <span class="btn btn-ghost small" aria-disabled="true">Paper · Dataset <small>Coming soon</small></span>
+          <a class="btn btn-outline small" href="mailto:2737515399@mail.dlut.edu.cn">Contact Authors</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap footinner">
+    <div>
+      <a class="brand" href="#top"><img class="brand-mascot" src="assets/fig/logo.png" alt="" width="24" height="24">ProSeek-Bench</a>
+      <p>Do Mobile Agents Know What to Seek and When to Proact? · Dalian University of Technology</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer links">
+      <a href="https://github.com/DarlingYin/ProSeek-Bench" target="_blank" rel="noopener">GitHub</a>
+      <span class="note">Paper &amp; Dataset (Coming soon)</span>
+      <a href="mailto:2737515399@mail.dlut.edu.cn">2737515399@mail.dlut.edu.cn</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Enlarged paper figure">
+  <div class="dialogbar">
+    <b id="zoom-title">Enlarged view</b>
+    <div>
+      <button id="zoom-size" type="button" aria-pressed="false">Actual size</button>
+      <button id="close-zoom" type="button">Close</button>
+    </div>
+  </div>
+  <div class="zoomviewport"><img id="zoom-image" alt=""></div>
+</dialog>
+</body>
+</html>

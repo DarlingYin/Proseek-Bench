@@ -24,9 +24,9 @@
 
 <p>
   <a href="https://darlingyin.github.io/Proseek-Bench/"><img src="https://img.shields.io/badge/Project_Page-ProSeek--Bench-2b5ce6?style=for-the-badge" alt="Project Page"></a>
-  <img src="https://img.shields.io/badge/Paper-Coming_Soon-8a95a6?style=for-the-badge" alt="Paper Coming Soon">
+  <a href="https://arxiv.org/pdf/2612.26541v1"><img src="https://img.shields.io/badge/arXiv-2612.26541-b31b1b?style=for-the-badge" alt="arXiv 2612.26541"></a>
   <img src="https://img.shields.io/badge/Dataset-Coming_Soon-8a95a6?style=for-the-badge" alt="Dataset Coming Soon">
-  <a href="mailto:2737515399@mail.dlut.edu.cn"><img src="https://img.shields.io/badge/Contact-Email-0d1424?style=for-the-badge" alt="Contact"></a>
+  <a href="mailto:zgyz@dlut.edu.cn"><img src="https://img.shields.io/badge/Contact-Email-0d1424?style=for-the-badge" alt="Contact"></a>
 </p>
 
 <p>
@@ -132,7 +132,7 @@ ProSeek-Bench/
 └── requirements.txt
 ```
 
-> **Release Status**: Inference/evaluation code, prompts, and the project page are available now; the paper preprint and full frozen dataset are **coming soon**.
+> **Release Status**: The [arXiv paper](https://arxiv.org/pdf/2612.26541v1), inference/evaluation code, prompts, and project page are available now; the full frozen dataset is **coming soon**.
 
 ---
 
@@ -143,11 +143,11 @@ ProSeek-Bench/
   title   = {ProSeek-Bench: Do Mobile Agents Know What to Seek and When to Proact?},
   author  = {Yin, Jie and Qiao, Mu and Gong, Sitong and Gong, Zhiyi and
              Wang, Chengyi and Zhang, Lu and Lu, Huchuan and Zhuge, Yunzhi},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.26541},
   year    = {2026}
 }
 ```
 
 ## Contact
 
-Questions or feedback? Reach us at [2737515399@mail.dlut.edu.cn](mailto:2737515399@mail.dlut.edu.cn).
+Questions or feedback? Reach us at [zgyz@dlut.edu.cn](mailto:zgyz@dlut.edu.cn).
